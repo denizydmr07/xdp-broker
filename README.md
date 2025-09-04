@@ -8,7 +8,7 @@ Userspace polls AF_XDP sockets, bypassing the kernel networking stack, edits L2/
 
 ## Overview
 
-- Receives IPv4 UDP packets on a Linux interface.
+- Receives IPv4 UDP packets on given interfaces.
 - XDP program matches a configured UDP destination port and redirects matching packets to an AF_XDP socket via `xskmap`.
 - Userspace is single-process, **poll(2)-driven** over multiple AF_XDP sockets (one socket per RX/TX queue).
 - On each ready socket, userspace reads packets from the RX ring, rewrites headers, recomputes checksums, and enqueues descriptors to the TX ring.
